@@ -1,282 +1,201 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stefan Neymark – ML Engineer & Researcher</title>
-<meta name="description" content="ML engineer and researcher: deep learning on biomedical data, computer vision and LLM systems, from research question to production.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<title>Stefan Neymark</title>
+<meta name="description" content="Stefan Neymark — ML Engineer & Researcher. Deep learning, LLMs, computer vision, MLOps.">
 <style>
-:root{
-  --bg:#F2F6F8; --surface:#E7EEF2; --ink:#13202A; --muted:#566673; --line:#D0DAE1; --accent:#0B6E78; --accent-ink:#fff;
-  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#0E171D;--surface:#15222B;--ink:#E6EEF2;--muted:#9AABB6;--line:#26363F;--accent:#4FC3CF;--accent-ink:#0E171D;color-scheme:dark}
-}
-:root[data-theme="dark"]{--bg:#0E171D;--surface:#15222B;--ink:#E6EEF2;--muted:#9AABB6;--line:#26363F;--accent:#4FC3CF;--accent-ink:#0E171D;color-scheme:dark}
+  :root {
+    color-scheme: light;
+    --bg: #ffffff; --surface: #f6f6f5; --line: rgba(0,0,0,.1);
+    --text: rgba(0,0,0,.86); --text2: rgba(0,0,0,.58); --head: #111;
+    --accent: #e8835a; --accent-bg: #fdf3ee; --accent-text: #b8542a;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark; --bg: #0f1115; --surface: #181b20; --line: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.88); --text2: rgba(255,255,255,.62); --head: #fff;
+      --accent-bg: #2a1f1a; --accent-text: #f0a07c;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark; --bg: #0f1115; --surface: #181b20; --line: rgba(255,255,255,.14);
+    --text: rgba(255,255,255,.88); --text2: rgba(255,255,255,.62); --head: #fff;
+    --accent-bg: #2a1f1a; --accent-text: #f0a07c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14.5px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  .page { max-width: 980px; margin: 0 auto; padding: 32px 24px 28px; }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-underline-offset:.2em}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
-.wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem}
-h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.02em}
+  .avatar { flex: none; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar span { display: none; width: 100%; height: 100%; align-items: center; justify-content: center; font: 600 20px var(--sans); color: var(--text2); }
+  .avatar.empty span { display: flex; }
+  .intro { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; }
+  .intro .kicker, .intro h1, .intro .sub { text-align: left; margin-left: 0; }
+  .intro .sub { margin-bottom: 0; }
+  .kicker { font: 600 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--accent-text); text-align: center; }
+  h1 { font: 600 26px/1.2 var(--sans); letter-spacing: -.015em; color: var(--head); margin: 6px 0 6px; text-align: center; }
+  .sub { font-size: 14.5px; line-height: 1.55; color: var(--text2); margin: 0 auto 18px; text-align: center; max-width: 720px; }
 
-/* Nav */
-nav{display:flex;justify-content:flex-end;gap:1.5rem;padding:1.25rem 0;font-size:.95rem}
-nav a{color:var(--muted);text-decoration:none}
-nav a:hover{color:var(--ink)}
+  .meta { display: grid; grid-template-columns: 1fr 1fr 1.7fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .meta > div { padding: 8px 12px; font-size: 12.5px; border-left: 1px solid var(--line); font-size: 13px; line-height: 1.45; }
+  .meta > div:first-child { border-left: 0; padding-left: 0; }
+  .k { display: block; font: 600 9.5px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--text2); margin-bottom: 2px; }
 
-/* Hero */
-.hero{display:grid;grid-template-columns:1fr 12rem;gap:3rem;align-items:center;padding:3rem 0 2.5rem}
-.hero h1{font-size:clamp(3rem,8vw,5.5rem);font-weight:700}
-.role{font-family:var(--display);font-size:1.35rem;font-weight:500;margin:1rem 0 0;color:var(--accent)}
-.lede{max-width:38rem;margin:1.25rem 0 0;color:var(--ink)}
-.links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
-.btn{display:inline-block;padding:.6rem 1.1rem;border:1.5px solid var(--ink);border-radius:.4rem;color:var(--ink);text-decoration:none;font-weight:500;font-size:.98rem}
-.btn:hover{background:var(--ink);color:var(--bg)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{filter:brightness(1.1);background:var(--accent);color:var(--accent-ink)}
-.avatar{width:12rem;height:12rem;border-radius:50%;object-fit:cover;background:var(--surface);border:1px solid var(--line);display:block}
+  h2 { font: 600 10.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--accent-text); margin: 20px 0 8px; }
+  a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-text); }
+  b { color: var(--head); font-weight: 650; }
 
-/* Methylation strip: the one memorable element */
-.strip{display:grid;grid-template-columns:repeat(72,1fr);gap:3px;margin:0 0 .75rem}
-.strip i{aspect-ratio:1;background:var(--accent);border-radius:1px}
-@media (prefers-reduced-motion:no-preference){
-  .strip i{animation:cell .6s ease-out backwards;animation-delay:calc(var(--c) * 18ms)}
-  @keyframes cell{from{opacity:0}}
-}
-.strip-note{font-size:.85rem;color:var(--muted);margin:0 0 .5rem}
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
 
-/* Sections */
-section{padding:3.5rem 0;border-top:1px solid var(--line)}
-section>.wrap>h2{font-size:2rem;margin-bottom:2rem}
-.grid{display:grid;grid-template-columns:11rem 1fr;gap:1rem 2.5rem}
-.grid>.when{color:var(--muted);font-size:.95rem;padding-top:.3rem}
+  /* Personal projects */
+  .projects { display: grid; gap: 10px; }
+  .proj { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-decoration: none; transition: border-color .15s; }
+  .proj:hover { border-color: var(--accent); color: var(--text); }
+  .proj .t { font-weight: 650; color: var(--head); }
+  .proj .t::after { content: " ↗"; color: var(--accent-text); font-weight: 400; }
+  .proj .d { display: block; font-size: 13px; line-height: 1.5; color: var(--text2); margin-top: 2px; }
+  .proj .y { float: right; font: 11px var(--mono); color: var(--text2); margin-top: 3px; }
 
-.work{list-style:none;margin:0;padding:0}
-.work li{padding:1.5rem 0;border-bottom:1px solid var(--line)}
-.work li:first-child{padding-top:0}
-.work li:last-child{border-bottom:0;padding-bottom:0}
-.work h3{font-size:1.4rem;margin-bottom:.35rem}
-.work p{margin:0;max-width:42rem}
-.work .tag{display:inline-block;margin-top:.5rem;font-size:.92rem}
+  /* Skills */
+  .skills { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 13px; line-height: 1.45; }
+  .skills dt { font: 600 10px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--head); }
+  .skills dd { margin: 0; color: var(--text2); }
 
-.job{padding-bottom:2.5rem}
-.job h3{font-size:1.3rem}
-.job .org{color:var(--muted);margin:.15rem 0 .75rem}
-.job ul{margin:0;padding-left:1.1rem;max-width:44rem}
-.job li{margin-bottom:.55rem}
-.job li::marker{color:var(--accent)}
+  /* Experience (expandable) */
+  .exp details { border-bottom: 1px solid var(--line); }
+  .exp details:first-child { border-top: 1px solid var(--line); }
+  .exp details:last-child { border-bottom: 0; }
+  .exp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 14px 1fr auto; gap: 0 10px; padding: 9px 0; }
+  .exp summary::-webkit-details-marker { display: none; }
+  .exp summary::before { content: "›"; color: var(--accent-text); font-size: 17px; line-height: 1.2; transition: transform .15s; grid-row: span 2; }
+  .exp details[open] summary::before { transform: rotate(90deg); }
+  .exp summary:hover b { color: var(--accent-text); }
+  .exp .t { font-size: 14px; line-height: 1.45; }
+  .exp .at { color: var(--text2); }
+  .exp .when { font: 11px/2 var(--mono); color: var(--text2); white-space: nowrap; }
+  .exp .one { grid-column: 2 / 4; font-size: 13px; color: var(--text2); }
+  .exp ul { margin: 0 0 10px 24px; padding-left: 16px; font-size: 13px; line-height: 1.55; color: var(--text2); }
+  .exp li { margin: 0 0 4px; }
+  .exp li::marker { color: var(--accent); }
+  .exp li b { font-weight: 600; }
 
-dl.skills{margin:0}
-dl.skills dt{font-family:var(--display);font-weight:500;font-size:1.05rem}
-dl.skills dd{margin:.1rem 0 1.25rem;color:var(--muted);max-width:44rem}
+  footer { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 10px; font: 11px var(--mono); letter-spacing: .04em; color: var(--text2); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  footer a { color: var(--text2); }
 
-footer{border-top:1px solid var(--line);padding:3rem 0 4rem}
-footer p{margin:.25rem 0;color:var(--muted)}
-footer .mail{font-family:var(--display);font-size:clamp(1.5rem,4vw,2.25rem);font-weight:700;color:var(--ink);text-decoration-color:var(--accent);word-break:break-all}
-
-@media (max-width:42rem){
-  .hero{grid-template-columns:1fr;gap:1.75rem}
-  .avatar{order:-1;width:8rem;height:8rem}
-  .grid{grid-template-columns:1fr;gap:.25rem}
-  .strip{grid-template-columns:repeat(36,1fr)}
-  .strip i:nth-child(n+37){display:none}
-}
+  @media (max-width: 760px) {
+    .page { padding: 32px 16px 28px; }
+    .intro { flex-direction: column; text-align: center; }
+    .intro .kicker, .intro h1, .intro .sub { text-align: center; }
+    .meta { grid-template-columns: 1fr 1fr; }
+    .meta > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .meta > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .split { grid-template-columns: 1fr; }
+    .exp summary { grid-template-columns: 14px 1fr; }
+    .exp .when { grid-column: 2; }
+    .exp .one { grid-column: 2; }
+    .exp ul { margin-left: 4px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav aria-label="Primary">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<main class="page">
 
-  <header class="hero">
-    <div>
-      <h1>Stefan Neymark</h1>
-      <p class="role">ML engineer and researcher</p>
-      <p class="lede">I have spent 8+ years in deep learning across biomedical data, computer vision and LLM systems. I take projects from an open research question to production: proposals, datasets, distributed training, benchmarks and containerized delivery with documented handoff.</p>
-      <div class="links">
-        <a class="btn primary" href="mailto:stefan.neymark@gmail.com">Email me</a>
-        <!-- TODO: replace # with your real URLs -->
-        <a class="btn" href="https://www.linkedin.com/in/stefan-neymark-ba9a87236/" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=stefan-neymark" rel="noopener">Google Scholar</a>
-      </div>
-    </div>
-    <img class="avatar" src="profile.png" alt="Portrait of Stefan Neymark" width="192" height="192">
+  <!-- Put your photo next to this file as profile.png (square works best). Initials show until it exists. -->
+  <header class="intro">
+  <div class="avatar"><img src="profile.png" alt="Stefan Neymark" onerror="this.parentNode.classList.add('empty'); this.remove()"><span>SN</span></div>
+  <div>
+  <div class="kicker">ML Engineer &amp; Researcher</div>
+  <h1>Stefan Neymark</h1>
+  <p class="sub">8+ years of deep learning across LLMs, multimodal biomedical data and computer vision. I take projects from ambiguous research questions to production. Peer-reviewed publications in aging, multi-omics and generative biology.</p>
+  </div>
   </header>
 
-  <div class="strip" id="strip" aria-hidden="true"></div>
-<!--   <p class="strip-note">Illustrative DNA methylation pattern, the kind of signal behind epigenetic age clocks.</p> -->
-</div>
-
-<section id="work">
-  <div class="wrap">
-    <h2>Selected work</h2>
-    <ul class="work">
-      <li>
-        <h3>Longevity-LLM</h3>
-        <p>Fine-tuned Qwen3 with multi-node distributed GPU training, a custom scheduler and MLflow tracking. It reaches a 4.34-year MAE in epigenetic age prediction and beats the Horvath multi-tissue clock.</p>
-        <a class="tag" href="https://doi.org/10.1016/j.cell.2026.08.026">Read the publication</a>
-      </li>
-      <li>
-        <h3>Precious3GPT</h3>
-        <p>A multimodal model that combines text, images, knowledge graphs and bio/chemical data. It covers age prediction, drug sensitivity, target discovery and omics simulation, and outperforms GPT-4 on biological benchmarks.</p>
-        <a class="tag" href="https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal">View the project</a>
-      </li>
-      <li>
-        <h3>LongevityBench</h3>
-        <p>A standardized multi-task benchmark suite for AI models on biological aging tasks. I used it to compare Longevity-LLM with GPT-4 and other frontier models.</p>
-        <a class="tag" href="https://www.biorxiv.org/content/10.64898/2026.01.12.698650.abstract">Read the preprint</a>
-      </li>
-      <li>
-        <h3>Synthetic omics</h3>
-        <p>Transcriptomic and DNA methylation data generated by a conditional diffusion model fused with the multi-omics transformer Precious2GPT. It beats CGANs on age prediction accuracy.</p>
-        <a class="tag" href="https://www.nature.com/articles/s41514-024-00163-3">Read the publication</a>
-      </li>
-      <li>
-        <h3>Blueprint analysis at Kamai.io</h3>
-        <p>An end-to-end computer vision pipeline for construction blueprints: segmentation, layout understanding and OCR-based extraction of annotations.</p>
-      </li>
-      <li>
-        <h3>COVIDomic</h3>
-        <p>A production multi-omics cloud platform for COVID-19 patient stratification.</p>
-        <a class="tag" href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009183">Read the publication</a>
-      </li>
-    </ul>
+  <div class="meta">
+    <div><span class="k">Email</span><a href="mailto:stefan.neymark@gmail.com">stefan.neymark@gmail.com</a></div>
+    <div><span class="k">Profiles</span><a href="https://www.linkedin.com/in/stefan-neymark-ba9a87236/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=stefan-neymark">Scholar</a> · <a href="https://x.com/stefan_neymark">X</a></div>
+    <div><span class="k">Education</span>M.Sc. Big Data &amp; Machine Learning · ITMO, 2023<br><a href="https://eestien.github.io/msc-thesis-2023/">Master’s thesis</a><br>B.Sc. Engineering Management · SPbPU, 2021</div>
+    <div><span class="k">Location</span>Israel · on-site Tel Aviv</div>
   </div>
-</section>
 
-<section id="experience">
-  <div class="wrap">
-    <h2>Experience</h2>
-
-    <article class="job grid">
-      <div class="when">Aug 2020 to present</div>
-      <div>
-        <h3>ML Engineer and Researcher</h3>
-        <p class="org">Insilico Medicine</p>
-        <ul>
-          <li>Work directly with external clients as an MLR / MLOps engineer: proposals and demos, dataset construction, model training, and delivery of containerized solutions with documentation for the clients’ dev teams.</li>
-          <li>Applied RLHF and GRPO to improve LLM reasoning on domain-specific tasks, with a 1.5–13% gain in biological domain awareness over the base model.</li>
-          <li>Built production multi-agent pipelines with RAG tooling.</li>
-          <li>Deployed quantized LLMs on resource-constrained hardware with llama.cpp and WebGPU.</li>
-          <li>Pretrained a language model for age-related disease target discovery, worked on graph representation learning, walk-based recommendations and explainability, and contributed to an agentic AI system for aging research. <a href="https://github.com/Insilico-org/longeclaw/tree/main">Repository</a></li>
-          <li>Articles are published under the name Stefan Neymark on <a href="https://scholar.google.com/citations?user=stefan-neymark">Google Scholar</a>.</li>
-        </ul>
+  <div class="split">
+    <section>
+      <h2>Personal Projects</h2>
+      <div class="projects">
+        <!--
+          To add a project, copy this block and edit it:
+          <a class="proj" href="https://...">
+            <span class="y">2027</span><span class="t">Project name</span>
+            <span class="d">One-line description.</span>
+          </a>
+        -->
+        <a class="proj" href="https://eestien.github.io/kbswarm/">
+          <span class="y">2026</span><span class="t">kbswarm</span>
+          <span class="d">Small LLMs running fully offline on a laptop (llama.cpp) digest a 10,000-file computer into a cited knowledge base: 84% correct, zero wrong.</span>
+        </a>
       </div>
-    </article>
-
-    <article class="job grid">
-      <div class="when">Aug 2025 to Jan 2026</div>
-      <div>
-        <h3>Founding AI Consultant</h3>
-        <p class="org">Kamai.io, construction tech</p>
-        <ul>
-          <li>Built an end-to-end computer vision pipeline for construction blueprint analysis: segmentation, layout understanding and OCR-based annotation extraction.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="job grid">
-      <div class="when">Dec 2021 to Jun 2023</div>
-      <div>
-        <h3>ML Researcher</h3>
-        <p class="org">National Center for Cognitive Research, ITMO University</p>
-        <ul>
-          <li>Built and refined a knowledge graph from raw texts using NLP for named entity recognition and relation extraction. Developed an unsupervised graph refinement method and analyzed the resulting graph. <a href="https://eestien.github.io/msc-thesis-2023/">Presentation</a></li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="job grid">
-      <div class="when">Mar 2018 to Jun 2020</div>
-      <div>
-        <h3>ML Engineer</h3>
-        <p class="org">DDG corp. / smartrealty.ai</p>
-        <ul>
-          <li>Designed real estate price prediction and sales forecasting models with classical ML (gradient boosting, SVM).</li>
-        </ul>
-      </div>
-    </article>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>LLMs</dt><dd>LLM fine-tuning, RLHF / GRPO, RAG, multi-agent, llama.cpp</dd>
+        <dt>DL &amp; CV</dt><dd>PyTorch, diffusion, CUDA, distributed training, OCR</dd>
+        <dt>MLOps</dt><dd>MLflow, Docker, Kubernetes, AWS / GCP, SQL</dd>
+        <dt>Bio &amp; graphs</dt><dd>Multi-omics, DNA methylation, knowledge graphs</dd>
+      </dl>
+    </section>
   </div>
-</section>
 
-<section id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
-    <dl class="skills">
-      <dt>Deep learning and computer vision</dt>
-      <dd>PyTorch, image segmentation, layout understanding, OCR, transformers, diffusion models, CUDA, multi-node distributed training</dd>
-      <dt>MLOps and reproducibility</dt>
-      <dd>MLflow experiment tracking, Docker, Kubernetes, containerized delivery, AWS / GCP, SQL</dd>
-      <dt>LLMs</dt>
-      <dd>Fine-tuning (Qwen3), RLHF / GRPO, RAG and multi-agent pipelines, Hugging Face, quantized serving (llama.cpp, ollama, WebGPU)</dd>
-      <dt>Biomedical data and graphs</dt>
-      <dd>Multi-omics, DNA methylation, transcriptomics, knowledge graphs, graph representation learning, explainability</dd>
-    </dl>
+  <h2>Experience</h2>
+  <div class="exp">
+    <details>
+      <summary><span class="t"><b>ML Engineer &amp; Researcher</b> <span class="at">· Insilico Medicine</span></span><span class="when">Aug 2020 – present</span>
+        <span class="one">LLMs for biology, multimodal models, benchmarks and production ML for external clients.</span></summary>
+      <ul>
+        <li>Work directly with external clients as MLR / MLOps engineer: proposals and demos, dataset construction, model training, and delivery of containerized solutions with documentation for clients’ internal dev teams.</li>
+        <li><b>Longevity-LLM:</b> fine-tuned Qwen3 with multi-node distributed GPU training, a custom scheduler and MLflow tracking; reached 4.34-year MAE in epigenetic age prediction, outperforming the Horvath multi-tissue clock. <a href="https://www.biorxiv.org/content/10.64898/2026.03.28.714980.abstract">Publication</a></li>
+        <li><b>Precious3GPT:</b> developed and deployed a multimodal model integrating text, images, knowledge graphs and bio/chemical data for age prediction, drug sensitivity, target discovery and omics simulation; outperforms GPT-4 on biological benchmarks. <a href="https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal">Project</a></li>
+        <li><b>LongevityBench:</b> designed a standardized multi-task benchmark suite for AI models on biological aging tasks, used to compare Longevity-LLM against GPT-4 and other frontier models. <a href="https://www.biorxiv.org/content/10.64898/2026.01.12.698650.abstract">Preprint</a></li>
+        <li><b>Synthetic omics:</b> generated transcriptomic and DNA methylation data with a conditional diffusion model fused with a multi-omics pretrained transformer (Precious2GPT); outperforms CGANs on age prediction accuracy. <a href="https://www.nature.com/articles/s41514-024-00163-3">Publication</a></li>
+        <li>Applied <b>RLHF and GRPO</b> to improve LLM reasoning on domain-specific tasks, with a 1.5–13% improvement in biological domain awareness vs. the base model.</li>
+        <li>Built production multi-agent pipelines with RAG tooling; deployed <b>COVIDomic</b>, a production multi-omics cloud platform for COVID-19 patient stratification. <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009183">Publication</a></li>
+        <li>Deployed quantized LLMs on resource-constrained hardware (llama.cpp, WebGPU).</li>
+        <li>Also: pretrained a language model for age-related disease target discovery (<a href="https://www.biorxiv.org/content/10.64898/2026.03.28.714980v1.full">Publication</a>); graph representation learning, walk-based recommendations and explainability; contributed to an agentic AI system for aging research (<a href="https://github.com/Insilico-org/longeclaw/tree/main">Repository</a>). Full list: <a href="https://scholar.google.com/citations?user=stefan-neymark">Google Scholar</a>.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="t"><b>Founding AI Consultant</b> <span class="at">· <a href="http://kamai.io">Kamai.io</a> (construction tech)</span></span><span class="when">Aug 2025 – Jan 2026</span>
+        <span class="one">Computer vision for construction blueprints.</span></summary>
+      <ul>
+        <li>Built an end-to-end computer vision pipeline for construction blueprint analysis: segmentation, layout understanding, and OCR-based annotation extraction.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="t"><b>ML Researcher</b> <span class="at">· National Center for Cognitive Research, ITMO University</span></span><span class="when">Dec 2021 – Jun 2023</span>
+        <span class="one">Knowledge graphs from raw text with NLP.</span></summary>
+      <ul>
+        <li>Built and refined a knowledge graph from raw texts using state-of-the-art NLP for NER and relation extraction; developed an unsupervised graph refinement method and analyzed the resulting graph. <a href="https://eestien.github.io/msc-thesis-2023/">Presentation</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="t"><b>ML Engineer</b> <span class="at">· <a href="https://smartrealty.ai/">DDG corp. / smartrealty.ai</a></span></span><span class="when">Mar 2018 – Jun 2020</span>
+        <span class="one">Real estate price prediction and sales forecasting.</span></summary>
+      <ul>
+        <li>Designed real estate price prediction and future sales forecasting models using classical ML (Gradient Boosting, SVM).</li>
+      </ul>
+    </details>
   </div>
-</section>
 
-<section id="education">
-  <div class="wrap">
-    <h2>Education</h2>
-    <div class="job grid">
-      <div class="when">Sep 2021 to Jun 2023</div>
-      <div>
-        <h3>M.Sc. Big Data and Machine Learning</h3>
-        <p class="org">ITMO University, St. Petersburg. <a href="https://eestien.github.io/msc-thesis-2023/">Thesis</a></p>
-      </div>
-    </div>
-    <div class="job grid" style="padding-bottom:0">
-      <div class="when">Sep 2016 to Jan 2021</div>
-      <div>
-        <h3>B.Sc. Engineering Management Science</h3>
-        <p class="org">Peter the Great St. Petersburg Polytechnic University</p>
-      </div>
-    </div>
-  </div>
-</section>
+  <footer>
+    <span>© 2026 Stefan Neymark</span>
+    <span><a href="mailto:stefan.neymark@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/stefan-neymark-ba9a87236/">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=stefan-neymark">Google Scholar</a> · <a href="https://x.com/stefan_neymark">X</a></span>
+  </footer>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2 style="font-size:1.1rem;font-weight:500;color:var(--muted);margin-bottom:.75rem">Get in touch</h2>
-    <a class="mail" href="mailto:stefan.neymark@gmail.com">stefan.neymark@gmail.com</a>
-    <p style="margin-top:1rem">Based in Israel and open to on-site work in Tel Aviv.</p>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var strip=document.getElementById('strip');
-  if(!strip) return;
-  // Seeded pseudo-random values so the pattern is the same on every visit.
-  var s=20260;
-  function rnd(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}
-  var cols=72, rows=3, frag=document.createDocumentFragment();
-  for(var r=0;r<rows;r++){
-    for(var c=0;c<cols;c++){
-      var wave=0.5+0.35*Math.sin(c/5.5+r*1.3);
-      var v=Math.min(1,Math.max(0.06,wave*0.7+rnd()*0.45));
-      var el=document.createElement('i');
-      el.style.opacity=v.toFixed(2);
-      el.style.setProperty('--c',c);
-      frag.appendChild(el);
-    }
-  }
-  strip.appendChild(frag);
-})();
-</script>
+</main>
 </body>
 </html>
